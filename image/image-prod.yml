@@ -33,8 +33,27 @@ cron:
   es-index:
     batch-size: 10
     reindex-batch-size: 20
+  index-stats:
+    enabled: true
+    cron: "0 0 */2 * * *"       # recompute the index stats snapshot every 2 hours
+    run-on-startup: true         # refresh shortly after boot when the snapshot is empty or has no ES numbers
+    startup-delay-ms: 90000      # wait for Eureka/load balancer to know the search instance first
+    batch-retry-ms: 1000         # pause before retrying a failed missing-ids batch (2 retries)
+    lock-timeout-minutes: 180    # a RUNNING lock older than this is treated as abandoned
+    stale-after-minutes: 240     # response reports stale=true past this age
+    batch-pause-ms: 0            # pause between 5000-id batches to ease ES/DB load
   encryption:
     batch-size: 20
+
+redis:
+  host: redis
+  port: 6379
+
+dashboard:
+  shared-docs:
+    ttl-seconds: 60   # how long "Shared with me" pages are served from memory; 0 disables the cache
+  doc-requests:
+    ttl-seconds: 300  # how long "My document requests" pages are served from Redis; 0 disables the cache
  
 services:
   user: 
@@ -57,7 +76,7 @@ services:
     url: http://notification/sms-manager
 
 link:
-  external-viewer: https://v4.auradocs.com/viewer/
+  external-viewer: https://acme.auradocs.com/viewer/
 
 jodconverter:
   local:
@@ -121,7 +140,7 @@ auradoc:
 
 auradocs:
   storage:
-    provider: ${AURADOCS_STORAGE_PROVIDER:local}   # local | s3 | azure
+    provider: ${AURADOCS_STORAGE_PROVIDER:azure}   # local | s3 | azure
     archive-identity: archive_1
     pending-identity: pending_docs
     thumbs-identity: thumbs
@@ -137,8 +156,8 @@ auradocs:
       path-style-access: true                       # required for MinIO
       multipart-threshold-bytes: 16777216
     azure:
-      connection-string: ${AZURE_STORAGE_CONNECTION_STRING:}   # keep secret out of git
-      container: ${AZURE_BLOB_CONTAINER:aura-docs-store}
+      connection-string: ${AZURE_STORAGE_CONNECTION_STRING}   # keep secret out of git
+      container: ${AZURE_BLOB_CONTAINER:aura-docs-new-store}
       create-container-if-missing: true
 
 management:

@@ -41,7 +41,7 @@ es:
     
 auradocs:
   storage:
-    provider: ${AURADOCS_STORAGE_PROVIDER:local}   # local | s3 | azure
+    provider: ${AURADOCS_STORAGE_PROVIDER:azure}   # local | s3 | azure
     archive-identity: archive_1
     pending-identity: pending_docs
     thumbs-identity: thumbs
@@ -49,7 +49,7 @@ auradocs:
       root-path: /var/tmp/auradocsv4
       temp-path: /var/tmp/auradocsv4/temp
       # nginx serves root-path and validates the secure_link hash; see docs/nginx-storage.conf.example
-      public-base-url: ${AURADOCS_LOCAL_PUBLIC_URL:https://v4.auradocs.com}
+      public-base-url: ${AURADOCS_LOCAL_PUBLIC_URL:https://acme.auradocs.com}
       public-path-prefix: /files
       secure-link-secret: ${AURADOCS_SECURE_LINK_SECRET:fhhdfgrfg4rt5yy57eyrt45qeet4rqeq3FWR4EDQEQ3yfgdrq34r4yt5ergddfw4r34t5ehfee232ert}
     s3:
@@ -61,8 +61,8 @@ auradocs:
       path-style-access: true                       # required for MinIO
       multipart-threshold-bytes: 16777216
     azure:
-      connection-string: ${AZURE_STORAGE_CONNECTION_STRING:}
-      container: ${AZURE_BLOB_CONTAINER:aura-docs-store}
+      connection-string: ${AZURE_STORAGE_CONNECTION_STRING}
+      container: ${AZURE_BLOB_CONTAINER:aura-docs-new-store}
       create-container-if-missing: false            # search is read-only; the writers create it
   thumbs:
     url-ttl: PT30M          # how long a signed thumbnail URL stays valid

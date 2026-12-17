@@ -32,6 +32,11 @@ eureka:
 server:
   port: 0
 
+# Lets designers publish percentage and calculated fields
+form:
+  calculations:
+    enabled: true
+
 management:
   tracing:
     sampling:

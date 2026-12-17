@@ -6,8 +6,8 @@ spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://ab-securitas-dms-live-rds.c0f4dpxriezd.ap-south-1.rds.amazonaws.com:3306/auradocs_v4_new?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
-    username: ${AURADOCS_DB_USERNAME:auradot_v4_admin}
-    password: ${AURADOCS_DB_PASSWORD}
+    username: auradot_v4_admin
+    password: 86PJbE7+UY0
   jpa:
     hibernate:
       naming:
@@ -54,12 +54,12 @@ workflow:
   webhooks:
     connect-timeout: PT2S
     read-timeout: PT5S
-    allow-private-networks: false
+    allow-private-networks: true
   directory:
     cache-ttl: PT60S
   notifications:
     enabled: true
-    app-url: https://v4.auradocs.com
+    app-url: https://acme.auradocs.com
   attachments:
     staged-keep: P1D
 
@@ -77,3 +77,18 @@ springdoc:
     path: /workflow/api-docs
   swagger-ui:
     path: /workflow/swagger-ui.html
+
+# Client portals (README-portal-integration.md). Workflow-Service uses the callback settings below;
+# allowed-processes / limits live in api/api-prod.yml. URL and secrets come from the environment
+# (docker-compose -> workflow-service). A bad value stops the service at startup.
+integration:
+  portals:
+    ncc:
+      name: NCC portal
+      username: ncc-portal
+      enabled: true
+      base-url: https://coo.auradocs.com/ncc                       # e.g. https://<ncc-domain>/ncc (https required)
+      callback-path: /api/workflow/auradocs-events
+      signing-secret: ${PORTAL_NCC_SIGNING_SECRET}      # >= 32 chars, same value as the portal's AURA_DOCS_V4_CALLBACK_SIGNING_SECRET
+      previous-signing-secret: ${PORTAL_NCC_SIGNING_SECRET_OLD:}
+      events: []

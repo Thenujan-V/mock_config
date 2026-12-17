@@ -7,7 +7,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          # issuer-uri: https://v4.auradocs.com/auth/realms/auraDOCS
+          # issuer-uri: https://acme.auradocs.com/auth/realms/auraDOCS
           jwk-set-uri: http://keycloak:8080/auth/realms/auraDOCS/protocol/openid-connect/certs
   servlet:
     multipart:
@@ -36,17 +36,21 @@ keycloak:
   # auth-endpoint: http://sso.aura.com:8181/realms/${keycloak.realm}/protocol/openid-connect/auth
   # token-url: http://sso.aura.com:8181/realms/${keycloak.realm}/protocol/openid-connect/token
 
+cors:
+  allowed-origins: https://acme.auradocs.com
+
+
 openapi:
   service:
     title: AuraDocs V4 REST API
     description: Official REST API for AuraDocs V4 — a document management and workflow automation platform.
     version: 1.0.0
-    url: https://v4.auradocs.com/api
+    url: https://acme.auradocs.com/api
   contact:
     name: AuraDOT PVT Ltd.
     email: contact@auradot.com
   keycloak:
-    token-url: https://v4.auradocs.com/auth/realms/auraDOCS/protocol/openid-connect/token
+    token-url: https://acme.auradocs.com/auth/realms/auraDOCS/protocol/openid-connect/token
 springdoc: 
   api-docs:
     path: /api-docs
@@ -87,3 +91,19 @@ wsocket:
     endpoint: /queue/notifications
   broadcast:
     endpoint: /topic/notifications
+
+# Client portals (README-portal-integration.md). API-Service enforces what the portal user may call;
+# the callback URL and signing secret are in workflow/workflow-prod.yml.
+integration:
+  portals:
+    ncc:
+      name: NCC portal
+      username: ncc-portal
+      enabled: true
+      allowed-processes:
+        - ncc-company-registration
+        - ncc-co-request
+        # - ncc-credit-topup        # only once that process is published (portal AURA_DOCS_V4_TOP_UP_ENABLED=true)
+      allow-cancel: false
+      max-files: 5
+      max-file-size: 25MB

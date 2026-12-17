@@ -137,3 +137,22 @@ springdoc:
       client-id: ${keycloak.resource}
       client-secret: ${keycloak.credentials.secret}
       use-pkce-with-authorization-code-grant: false
+# Client portal integration (see auradocsv4-core/README-portal-integration.md).
+integration:
+  portals:
+    trc:
+      name: TRC portal
+      username: trc-portal
+      enabled: true
+      allowed-processes: [portal-document-request, portal-permit-application]
+      allow-cancel: true
+      max-files: 10
+      max-file-size: 25MB
+    ncc:
+      name: NCC portal
+      username: ncc-portal
+      enabled: true
+      allowed-processes: [ncc-company-registration, ncc-co-request, ncc-co-amendment]
+      allow-cancel: false
+      max-files: 5
+      max-file-size: 25MB

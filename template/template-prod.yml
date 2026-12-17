@@ -49,7 +49,7 @@ openapi:
 
 auradocs:
   storage:
-    provider: ${AURADOCS_STORAGE_PROVIDER:local}   # local | s3 | azure
+    provider: ${AURADOCS_STORAGE_PROVIDER:azure}   # local | s3 | azure
     archive-identity: archive_1
     pending-identity: pending_docs
     thumbs-identity: thumbs
@@ -65,8 +65,8 @@ auradocs:
       path-style-access: true                       # required for MinIO
       multipart-threshold-bytes: 16777216
     azure:
-      connection-string: ${AZURE_STORAGE_CONNECTION_STRING:}   # keep secret out of git
-      container: ${AZURE_BLOB_CONTAINER:aura-docs-store}
+      connection-string: ${AZURE_STORAGE_CONNECTION_STRING}   # keep secret out of git
+      container: ${AZURE_BLOB_CONTAINER:aura-docs-new-store}
       create-container-if-missing: true
 
 management:

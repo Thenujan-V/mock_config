@@ -8,7 +8,7 @@ spring:
     hibernate:
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
-      ddl-auto: validate
+      ddl-auto: update
     database-platform: org.hibernate.dialect.MySQL8Dialect
   data:
     elasticsearch:
@@ -49,10 +49,10 @@ keycloak:
   auth-server-url: http://keycloak:8080/auth
   realm: auraDOCS
   admin:
-    username: auradocs@admin
-    password: auraAdmin@123
+    username: admin-new@auradocs
+    password: ${KEYCLOAK_ADMIN_PASSWORD}
     client-id: admin-cli
-    client-secret: LVXL2Z0ZUZXJvf3pKxmixVyhE4pTFV4z
+    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET}
     session-client-id: auradocs
 
 keycloak-sync:
@@ -70,7 +70,7 @@ management:
 
 auradocs:
   storage:
-    provider: ${AURADOCS_STORAGE_PROVIDER:local}   # local | s3 | azure
+    provider: ${AURADOCS_STORAGE_PROVIDER:azure}   # local | s3 | azure
     archive-identity: archive_1
     pending-identity: pending_docs
     thumbs-identity: thumbs
@@ -86,6 +86,6 @@ auradocs:
       path-style-access: true                       # required for MinIO
       multipart-threshold-bytes: 16777216
     azure:
-      connection-string: ${AZURE_STORAGE_CONNECTION_STRING:}   # keep secret out of git
-      container: ${AZURE_BLOB_CONTAINER:aura-docs-store}
+      connection-string: ${AZURE_STORAGE_CONNECTION_STRING}   # keep secret out of git
+      container: ${AZURE_BLOB_CONTAINER:aura-docs-new-store}
       create-container-if-missing: true
