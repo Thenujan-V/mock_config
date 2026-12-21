@@ -42,7 +42,7 @@ cors:
 ncc:
   portal:
     base-url: ${NCC_PORTAL_BASE_URL:https://coo.auradocs.com/ncc}
-    api-key: ${NCC_PORTAL_API_KEY:test-callback-key-123}
+    api-key: ${NCC_PORTAL_API_KEY:b10d7dfcf43f7eefb842265d9880cfae58f233f40d1b86cef658f8afa86ea842}
 
 openapi:
   service:

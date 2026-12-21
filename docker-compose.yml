@@ -1,4 +1,4 @@
-version: 'latest'
+version: '4.0.0'
 
 volumes:
   config_data:
@@ -7,11 +7,11 @@ services:
 
   
   config-store:
-    image: auradocsv4/auradocsv4_nccsl:config-store-latest
+    image: auradocsv4/auradocsv4_nccsl:config-store-4.0.0
 
     volumes:
       - config_data:/shared-configs
     restart: "no"                      # run-once; never auto-restart
 
-# docker build -t auradocsv4/auradocsv4_nccsl:config-store-latest .
-# docker push auradocsv4/auradocsv4_nccsl:config-store-latest
+# docker build -t auradocsv4/auradocsv4_nccsl:config-store-4.0.0 .
+# docker push auradocsv4/auradocsv4_nccsl:config-store-4.0.0
