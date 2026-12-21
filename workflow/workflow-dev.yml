@@ -54,7 +54,7 @@ workflow:
   webhooks:
     connect-timeout: PT2S
     read-timeout: PT5S
-    allow-private-networks: false
+    allow-private-networks: true
   directory:
     cache-ttl: PT60S
   notifications:
