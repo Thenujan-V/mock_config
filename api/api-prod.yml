@@ -7,7 +7,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          # issuer-uri: https://acme.auradocs.com/auth/realms/auraDOCS
+          # issuer-uri: https://coo.auradocs.com/auth/realms/auraDOCS
           jwk-set-uri: http://keycloak:8080/auth/realms/auraDOCS/protocol/openid-connect/certs
   servlet:
     multipart:
@@ -37,20 +37,24 @@ keycloak:
   # token-url: http://sso.aura.com:8181/realms/${keycloak.realm}/protocol/openid-connect/token
 
 cors:
-  allowed-origins: https://acme.auradocs.com
+  allowed-origins: https://coo.auradocs.com
 
+ncc:
+  portal:
+    base-url: ${NCC_PORTAL_BASE_URL:https://coo.auradocs.com/ncc}
+    api-key: ${NCC_PORTAL_API_KEY:test-callback-key-123}
 
 openapi:
   service:
     title: AuraDocs V4 REST API
     description: Official REST API for AuraDocs V4 — a document management and workflow automation platform.
     version: 1.0.0
-    url: https://acme.auradocs.com/api
+    url: https://coo.auradocs.com/api
   contact:
     name: AuraDOT PVT Ltd.
     email: contact@auradot.com
   keycloak:
-    token-url: https://acme.auradocs.com/auth/realms/auraDOCS/protocol/openid-connect/token
+    token-url: https://coo.auradocs.com/auth/realms/auraDOCS/protocol/openid-connect/token
 springdoc: 
   api-docs:
     path: /api-docs
@@ -103,7 +107,8 @@ integration:
       allowed-processes:
         - ncc-company-registration
         - ncc-co-request
-        # - ncc-credit-topup        # only once that process is published (portal AURA_DOCS_V4_TOP_UP_ENABLED=true)
+        - ncc-co-amendment
+        - ncc-credit-topup
       allow-cancel: false
       max-files: 5
       max-file-size: 25MB

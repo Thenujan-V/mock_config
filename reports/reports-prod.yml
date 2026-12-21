@@ -1,9 +1,9 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://ab-securitas-dms-live-rds.c0f4dpxriezd.ap-south-1.rds.amazonaws.com:3306/auradocs_v4_new?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
-    username: auradot_v4_admin
-    password: 86PJbE7+UY0
+    url: jdbc:mysql://ncc.c0f4dpxriezd.ap-south-1.rds.amazonaws.com:3306/v4_auradocs-NCCSL?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: MciQa#48b
   jpa:
     hibernate:
       naming:
@@ -32,6 +32,11 @@ services:
   archive:
     url: http://archive/metadata
     
+ncc:
+  portal:
+    base-url: ${NCC_PORTAL_BASE_URL:https://coo.auradocs.com/ncc}
+    api-key: ${NCC_PORTAL_API_KEY:test-callback-key-123}
+
 redis:
   host: redis
   port: 6379

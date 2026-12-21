@@ -1,9 +1,9 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://ab-securitas-dms-live-rds.c0f4dpxriezd.ap-south-1.rds.amazonaws.com:3306/auradocs_v4_new?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
-    username: auradot_v4_admin
-    password: 86PJbE7+UY0
+    url: jdbc:mysql://ncc.c0f4dpxriezd.ap-south-1.rds.amazonaws.com:3306/v4_auradocs-NCCSL?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: MciQa#48b
   jpa:
     hibernate:
       naming:
@@ -76,7 +76,7 @@ services:
     url: http://notification/sms-manager
 
 link:
-  external-viewer: https://acme.auradocs.com/viewer/
+  external-viewer: https://coo.auradocs.com/viewer/
 
 jodconverter:
   local:
@@ -140,7 +140,7 @@ auradoc:
 
 auradocs:
   storage:
-    provider: ${AURADOCS_STORAGE_PROVIDER:azure}   # local | s3 | azure
+    provider: ${AURADOCS_STORAGE_PROVIDER:local}   # local | s3 | azure
     archive-identity: archive_1
     pending-identity: pending_docs
     thumbs-identity: thumbs
