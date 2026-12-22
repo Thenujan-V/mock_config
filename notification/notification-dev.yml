@@ -37,7 +37,7 @@ spring:
 
 sms-service:
   base-url: "https://cpsolutions.dialog.lk/api/sms/inline/send.php"
-  token: "d6fe54979249df0"
+  token: "d6fe54979249df01"
   
 eureka:
   client:
