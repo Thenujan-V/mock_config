@@ -36,8 +36,8 @@ spring:
 
 
 sms-service:
-  base-url: "https://richcommunication.dialog.lk/client-area/index.php/cbs/sms/send"
-  token: "c5ca6680cf7dcf1"
+  base-url: "https://cpsolutions.dialog.lk/api/sms/inline/send.php"
+  token: "d6fe54979249df0"
   
 eureka:
   client:
